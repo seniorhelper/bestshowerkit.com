@@ -54,8 +54,7 @@ which overrides them. New pages link both stylesheets and carry no inline base C
 - Every page carries: an `.aistrip` "In short" summary, a visually hidden
   `.sr-only` fact sheet for answer engines, and JSON-LD (Organization,
   BreadcrumbList, WebPage/BlogPosting, FAQPage where relevant).
-- Quote form posts to formsubmit.co; the address is assembled at submit time. A 200 reply with
-  `success:false` is treated as not delivered and the visitor is asked to call.
+- Quote form posts to our own lead server; the address is assembled at submit time.
 - US English spelling throughout.
 - `.callbar` is a sticky call/quote bar shown below 760px.
 

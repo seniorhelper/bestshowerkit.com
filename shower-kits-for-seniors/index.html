@@ -37,6 +37,10 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-94HY0WCMB5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-94HY0WCMB5');</script>
 <script>(function(){function s(n,p){try{gtag('event',n,p)}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)s('phone_click',{phone_number:a.getAttribute('href').slice(4),link_text:(a.textContent||'').trim().slice(0,60)})},true);document.addEventListener('submit',function(e){var f=e.target;if(!f||f.getAttribute('role')==='search'||/search/i.test(f.id+' '+f.className+' '+(f.action||'')))return;var id=f.id||f.getAttribute('name')||f.className||'form';if(/estimat|calc/i.test(id+' '+(f.action||'')))s('estimator_use',{form_id:id});s('generate_lead',{form_id:id})},true);window.etAB=function(n,v){var k='etab_'+n,x;try{x=localStorage.getItem(k)}catch(e){}if(!x||v.indexOf(x)<0){x=v[Math.floor(Math.random()*v.length)];try{localStorage.setItem(k,x)}catch(e){}}s('ab_view',{experiment:n,variant:x});try{gtag('set','user_properties',{['ab_'+n]:x})}catch(e){}document.documentElement.setAttribute('data-ab-'+n,x);return x}})();</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/install.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -760,7 +764,7 @@
           <li><a href="/blog/shower-kit-buying-mistakes/">7 Buying Mistakes</a></li>
           <li><a href="/blog/curbless-shower-existing-floor/">Curbless Without Digging</a></li>
           <li><a href="/blog/walk-in-shower-vs-walk-in-tub/">Shower vs Walk-In Tub</a></li>
-          <li><a href="/sitemap.html">Site Map</a></li>
+          <li><a href="/sitemap/">Site Map</a></li>
         </ul>
         <h3 style="margin-top:22px">Our family of brands</h3>
         <ul>
@@ -941,7 +945,7 @@ window.showerResult = function(a){
 
     function buildAction(ajax){
       var u = ['sales','eyetoad','com'];
-      return 'https://formsubmit.co/' + (ajax ? 'ajax/' : '') + u[0] + '@' + u[1] + '.' + u[2];
+      return 'https://clients.eyetoad.com/lead/send.php';
     }
     function say(kind, text){ msg.className = 'form-msg ' + kind; msg.textContent = text; }
 
@@ -971,7 +975,7 @@ window.showerResult = function(a){
       .then(function(r){ if(!r.ok) throw new Error('rejected'); return r.json();
       })
       .then(function(d){
-        /* FormSubmit can answer 200 with success:false (e.g. unconfirmed inbox): treat as not delivered */
+        /* our lead server can answer 200 with success:false (e.g. unconfirmed inbox): treat as not delivered */
         if(d && (d.success === false || d.success === 'false')) throw new Error('not delivered');
         btn.textContent = 'Request sent';
         say('ok','Got it. We will be in touch shortly. If you need an answer today, call 1-888-779-2284.');
